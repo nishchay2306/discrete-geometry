@@ -2,6 +2,8 @@
 
 The project began with [Sascha Kurz’s monograph](https://arxiv.org/abs/2612.18485). One question asks which volumes the convex hull of a connected set of cubes can have. A second asks how a fixed total length should be arranged to enclose the most space. The answers depend on the dimension and on which lengths are prescribed. The [question index](QUESTIONS.md) connects all seven questions in §II.11 to the papers, including partial answers and counterexamples.
 
+After closure, [Paper 195](preprints/kendall-six/) added two pages and one principal determinant theorem. The current repository has 195 manuscripts, 1,008 pages and 2,533 axiom-report requests. The table below records the archived edition.
+
 ## What the archive contains
 
 | Collection | Manuscripts | PDF pages | Lean axiom reports |

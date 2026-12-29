@@ -3,6 +3,14 @@
 Each title opens a PDF. The source link opens the paper directory with its TeX, citation and any accompanying calculations. See the [Lean index](lean/theorems.json) for the declarations associated with each paper.
 
 
+## Subsequent papers
+
+| Paper | Title | Evidence | Scope |
+|---:|---|---|---|
+| 195 | [A singular Kendall coset matrix for the partition (2,2,2)](preprints/kendall-six/paper.pdf) | [Source](preprints/kendall-six) · [Lean](lean/DiscreteGeometry/DiscreteGeometry/KendallSix.lean) | Principal theorem |
+
+The original 194 manuscripts use identifiers 001–154 and FG001–FG040.
+
 ## Finite geometry and codes
 
 [FG001–FG040 with PDF links and proof scopes](finite-geometry/MANUSCRIPTS.md) · [Questions and results](QUESTIONS.md)

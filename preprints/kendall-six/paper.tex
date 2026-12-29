@@ -1,0 +1,113 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title[A singular Kendall coset matrix]{A singular Kendall coset matrix for the partition $(2,2,2)$}
+\author{Pragyaan Gaur}
+\address{Department of Physics, National Institute of Technology Agartala, India}
+\date{30 December 2026}
+\addtolength{\textheight}{36pt}
+\raggedbottom
+\begin{document}
+\emergencystretch=3em
+\begin{abstract}
+For the action of $S_6$ on the right cosets of the Young subgroup of type
+$(2,2,2)$, the sum of the identity and the five adjacent transposition
+matrices is singular. We give an integral kernel vector as a signed sum
+of eight matching indicators. This disproves the matrix assertion of
+Conjecture 3.8 of Abdollahi et al. at the smallest permitted prime, $p=3$.
+The nonexistence of a perfect single-error-correcting Kendall code in
+$S_6$ remains valid.
+\end{abstract}
+\maketitle
+\section{The matrix}
+The Kendall distance between permutations counts the minimum number
+of swaps of consecutive positions needed to transform one into the other.
+A $1$-perfect code partitions the symmetric group into balls of radius one.
+Abdollahi et al.\ \cite[Proposition 3.6 and Conjecture 3.8]{A} propose an
+invertibility test to exclude such codes in length $2p$, for primes $p\ge3$.
+The note following the conjecture reports a successful software check
+at $p=3,5,7$. We use the right action specified in their Lemma 2.13.
+
+Let $n=2p$ and let $H$ preserve each of three consecutive blocks of
+sizes $p-1,p-1,2$ setwise. Put $X=H\backslash S_n$ and let
+$\rho(s)_{x,y}=\mathbf1_{xs=y}$ for $x,y\in X$. With $s_i=(i\ i+1)$, put
+\[
+ M=I+\sum_{i=1}^{n-1}\rho(s_i).
+\]
+If a swap fixes a coset, its contribution adds to the diagonal entry.
+In particular, suppressing loops would change the matrix.
+
+\begin{theorem}
+For $p=3$ the integer matrix $M$ has determinant zero.
+\end{theorem}
+
+\begin{proof}
+Label the three pairs $\{1,2\},\{3,4\},\{5,6\}$ by $0,1,2$, respectively,
+and write $b(j)$ for the label of $j$. Assign to $Hg$ the word
+$(b(g(1)),\ldots,b(g(6)))$. Two permutations $g,h$ give the same
+word precisely when $hg^{-1}$ preserves each pair. Each word with two
+copies of each label occurs, by assigning the two values of each pair
+to the two positions bearing its label. Thus there are $6!/2^3=90$
+cosets. Right multiplication by $s_i$ exchanges letters $i$ and $i+1$.
+
+For a word $w$, write $[ij]=\mathbf1_{w_i=w_j}$. Abbreviate
+$[ij][kl][mn]$ by $D_{ijklmn}$. Consider the following function of $w$:
+\begin{align*}
+ v={}&D_{123645}+D_{132456}+D_{152346}+D_{142635}\\
+    &-D_{123546}-D_{132645}-D_{142356}-D_{152436}.
+\end{align*}
+At $001212$ only $D_{123546}$ contributes, so $v(001212)=-1$.
+
+For each of the two rows of four terms, take the unsigned sum and
+apply $M$. Each matching contributes itself and the five matchings
+obtained by interchanging consecutive indices. Order each pair and
+then order the pairs by their first entries. For example,
+\[
+ MD_{123645}=3D_{123645}+D_{132645}+2D_{123546}.
+\]
+Indeed, swaps $s_1,s_4$ preserve the matching, $s_2$ gives the middle
+term, and $s_3,s_5$ give the last. The table lists the coefficients
+obtained from \emph{each} row, with all omitted coefficients zero.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Coefficient & Subscripts of matching indicators \\
+\midrule
+1 & $123456,142635,152436,152634,162345,162435$\\
+2 & $123546,132456,132546,132645,142536,152346$\\
+3 & $123645,142356$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two expansions agree term by term, so $Mv=0$.
+\end{proof}
+
+\section{Scope and verification}
+Buzaglo and Etzion \cite{B} already excluded a $1$-perfect code in $S_6$.
+The example invalidates the proposed invertibility argument at this
+length. It supplies no perfect code and makes no assertion about the
+matrices for larger primes.
+
+The accompanying Lean file \texttt{KendallSix.lean} defines the subgroup,
+right cosets and integer matrix. It proves the kernel identity by ring
+normalization, proves nonvanishing at the coset of $(3\ 4)$ and proves that the determinant vanishes. A separate exact computation in
+\texttt{verify.py} gives rank $89$ over $\mathbb Q$. The rank calculation
+is outside Lean and is unnecessary for the theorem.
+
+\paragraph{Acknowledgments and disclosure.}
+The calculation arose while extending the Formal Conjectures entry for
+\cite{A}. OpenAI Codex performed the search, drafted the manuscript and
+developed the verification code and Lean proof under the author's
+direction. Independent review is pending.
+\begin{thebibliography}{9}
+\bibitem{A} A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami,
+F. Parvaresh and R. Sobhani, New upper bounds on the size of permutation
+codes under Kendall $\tau$-metric, \emph{Cryptogr. Commun.} \textbf{15}
+(2023), 891--903. Statement and numbering from
+\href{https://arxiv.org/pdf/2303.02349v1}{arXiv:2303.02349v1}, p.~9.
+\bibitem{B} S. Buzaglo and T. Etzion, Bounds on the size of permutation
+codes with the Kendall $\tau$-metric, \emph{IEEE Trans. Inform. Theory}
+\textbf{61} (2015), 3241--3250.
+\end{thebibliography}
+\end{document}

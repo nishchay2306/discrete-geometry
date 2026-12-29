@@ -228,3 +228,4 @@ import DiscreteGeometry.Item20Virtual
 import DiscreteGeometry.Item20TraceLimit
 import DiscreteGeometry.Item20Simple
 import DiscreteGeometry.Item20SixSuffix
+import DiscreteGeometry.KendallSix

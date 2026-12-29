@@ -3,14 +3,16 @@
 <p align="center">Open research in convex hulls, finite geometry and codes</p>
 
 <p align="center">
-  <a href="PAPERS.md"><img src="https://img.shields.io/badge/manuscripts-194-1554a3?style=for-the-badge" alt="194 manuscripts"></a>
-  <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-1006-157f79?style=for-the-badge" alt="1,006 pages"></a>
+  <a href="PAPERS.md"><img src="https://img.shields.io/badge/manuscripts-195-1554a3?style=for-the-badge" alt="195 manuscripts"></a>
+  <a href="PAPERS.md"><img src="https://img.shields.io/badge/pages-1008-157f79?style=for-the-badge" alt="1,008 pages"></a>
   <a href="lean/theorems.json"><img src="https://img.shields.io/badge/Lean-4.36.0-553f91?style=for-the-badge" alt="Lean 4.36.0"></a>
   <a href="https://doi.org/10.5281/zenodo.25339314"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25339314-1682D4?style=for-the-badge" alt="Zenodo DOI"></a>
   <a href="#palomar-registry"><img src="https://img.shields.io/badge/Palomar-7%20registered-8246AF?style=for-the-badge" alt="7 Palomar registry entries"></a>
 </p>
 
 **[Browse open problems and research tasks](PROBLEMS.md)** · [Papers](PAPERS.md) · [Lean library](lean/README.md) · [Experiments](EXPERIMENTS.md) · [Contribute](CONTRIBUTING.md)
+
+**[Paper 195](preprints/kendall-six/paper.pdf)** gives a counterexample to the matrix assertion of [Conjecture 3.8](https://arxiv.org/pdf/2303.02349v1#page=9) at the prime 3. The [Lean proof](lean/DiscreteGeometry/DiscreteGeometry/KendallSix.lean) establishes singularity on the right cosets. The general perfect-code question remains open.
 
 The [literature audit](AUDIT.md) identifies **38 likely open families** among 115 overlapping entries. See the [final scope checks for F11 and F20](RESIDUALS.md). [Browse the shortlist](AUDIT.md#likely-open).
 
@@ -115,6 +117,7 @@ These are research manuscripts awaiting independent review. Several develop part
 |---|---:|---|
 | Principal statements | 001–007 | The main statements within each paper’s specified mathematical model |
 | Supporting results | 008–154 | Individual lemmas, estimates and finite calculations identified in the papers |
+| Principal statement | [195](preprints/kendall-six/) | The determinant of the Kendall coset matrix vanishes at p = 3 |
 | Mixed coverage | FG001–FG040 | See the [per-paper evidence](finite-geometry/MANUSCRIPTS.md) for the precise statements and separate computations |
 
 The [catalogue](PAPERS.md) links each PDF to its source directory. Each directory includes a BibTeX entry. The [Lean index](lean/theorems.json) maps paper numbers to declarations. In the convex-hull library the term “Source” in the Lean comments refers to the [monograph](https://arxiv.org/abs/2612.18485).

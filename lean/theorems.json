@@ -815,5 +815,9 @@
     "paper": "finite-geometry/manuscripts/special-direction-minima/paper.pdf",
     "main_declarations": "FiniteGeometry.SpecialDirections.exact26_no_parallel, FiniteGeometry.SpecialDirections.exact39_no_parallel",
     "scope": "A+C; actual affine-plane reconstruction, directional finite differences, quartic interpolation and centered polynomial tables all kernel checked, with both lower bounds and concrete attaining witnesses. 26-point witness source-provided, 39-point witness independently reconstructed and independently checked."
+  },
+  "195": {
+    "paper": "preprints/kendall-six/paper.pdf",
+    "main_declarations": "DiscreteGeometry.KendallSix.determinant_zero"
   }
 }

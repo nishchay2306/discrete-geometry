@@ -1675,3 +1675,4 @@ import DiscreteGeometry
 #print axioms DiscreteGeometry.SixSuffix.threshold
 #print axioms DiscreteGeometry.SixSuffix.lower
 #print axioms DiscreteGeometry.SixSuffix.quadratic
+#print axioms DiscreteGeometry.KendallSix.determinant_zero
