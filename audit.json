@@ -276,7 +276,7 @@
   },
   "F03": {
     "status": "O",
-    "reason": "Do Cameron–Liebler line classes in PG(3,7) exist at x=21 or 24? Gavrilyuk–Matkin, concluding remarks, leave both after the pattern tests. The construction at 25 and the supplement’s claimed exclusion at 18 address different parameters.",
+    "reason": "Do Cameron–Liebler line classes in PG(3,7) exist at x=21 or 24? Gavrilyuk–Matkin's pattern-counting systems remain underdetermined for both parameters (138 unknowns versus rank 45 at x=21, and 178 versus rank 58 at x=24). The known Bruen–Drudge construction gives x=(q²+1)/2=25 for q=7, a separate existence case. The supplement (Contribution 03, p. 20) reportedly claims non-existence at x=18, but is not publicly available and that claim has not been independently verified here. The linked public reference, Gavrilyuk and Matkin (2018), classifies Cameron–Liebler line classes in PG(3,5) and establishes uniform non-existence results for q≤5, but does not resolve existence at x=18, 21, 24 in PG(3,7).",
     "related_source": "https://arxiv.org/abs/1803.10442",
     "group": "F03",
     "queries": [
