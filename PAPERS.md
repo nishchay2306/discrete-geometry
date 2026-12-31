@@ -203,7 +203,7 @@ The original 194 manuscripts use identifiers 001–154 and FG001–FG040.
 | 147 | [Seven spatial segments of prescribed lengths and the last exceptional three-form](preprints/final-array/paper.pdf) | [Source](preprints/final-array) · [Hexagon](https://hexagonmath.org/abs/2612.08819v1) | Supporting results |
 | 148 | [Compression of binary determinant sums and a stronger variation bound for spatial paths](preprints/binary-compression/paper.pdf) | [Source](preprints/binary-compression) · [Hexagon](https://hexagonmath.org/abs/2612.09823v1) | Supporting results |
 | 149 | [A defect bound for three-forms in eight dimensions and a volume inequality for spatial paths](preprints/eight-step-disks/paper.pdf) | [Source](preprints/eight-step-disks) · [Hexagon](https://hexagonmath.org/abs/2612.10977v1) | Supporting results |
-| 150 | [An axial trace bound for three-forms near a simple form in eight dimensions](preprints/axial-trace/paper.pdf) | [Source](preprints/axial-trace) | Supporting results |
+| 150 | [An axial trace bound for three-forms near a simple form in eight dimensions](preprints/axial-trace/paper.pdf) | [Source](preprints/axial-trace) · [Hexagon](https://hexagonmath.org/abs/2612.11691v1) | Supporting results |
 | 151 | [Compressing three directions in a weighted determinant comparison for spatial paths](preprints/virtual-block/paper.pdf) | [Source](preprints/virtual-block) | Supporting results |
 | 152 | [A sharp limiting trace bound for three-forms in eight dimensions](preprints/trace-limit/paper.pdf) | [Source](preprints/trace-limit) | Supporting results |
 | 153 | [A trace inequality for three-forms with a simple hyperplane restriction](preprints/simple-restriction/paper.pdf) | [Source](preprints/simple-restriction) | Supporting results |
