@@ -8,6 +8,7 @@ Run each example from the repository root with Python 3. Keep assertions enabled
 | [F16](QUESTIONS.md#f16) | `python3 finite-geometry/manuscripts/grassmann-resolving/verify.py` | Distinct distance signatures for 2,667 lines |
 | [K04](QUESTIONS.md#k04) | `python3 preprints/strict-spatial-cuts/verify.py` | Linear and quadratic exclusions within the geometric reduction |
 | [F18](QUESTIONS.md#f18) | `(cd finite-geometry/manuscripts/binary-regular-q-graph-nonexistence && python3 verify.py)` | Regenerate the formula and replay the RUP refutation. This larger check runs outside Lean. |
+| [K01](QUESTIONS.md#k01) | `python3 -B preprints/perfect-polycubes/independent-counts/run.py` | Exhaustive maximiser counts for d = 3, n ≤ 10 and d = 4, n ≤ 8. Needs a C compiler. |
 
 ## Search records
 
