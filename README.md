@@ -38,6 +38,7 @@ The [original collection](PAPERS.md) remains available. Add new papers here in t
 
 | Problem | Paper | Authors | Evidence | External publication |
 |---|---|---|---|---|
+| [F40](QUESTIONS.md#f40) | [A Lean verification of D(7,2)=14 for radius-two binary asymmetric covering codes](finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/paper.pdf) | Dabru Anikait | [Lean-verified follow-up to FG030 (length 7 exact; 8–9 open)](finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/) | — |
 <!-- community-papers -->
 
 ## How the project began

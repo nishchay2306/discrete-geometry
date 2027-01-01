@@ -1,0 +1,273 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{A Lean verification of $D(7,2)=14$ for radius-two binary asymmetric covering codes}
+\author{Dabru Anikait}
+
+\begin{document}
+
+\begin{abstract}
+Let $D(n,2)$ be the minimum cardinality of a binary code of length $n$ that covers every word of length $n$ downward within radius two. Contribution~40 of Kurz's research supplement reports $D(7,2)=14$ and $D(8,2)=23$. We provide a formal verification of $D(7,2)=14$ inside the Lean~4 kernel, proving $D(7,2)\ge 14$ unconditionally and combining it with the $14$-word code formalized in FG030. From FG030's rank and puncturing inequalities, any cover of cardinality at most $13$ reduces to $37$ feasible weight profiles. An edge-counting lemma eliminates eight profiles, permutation pinning fixes low-weight codewords on nine profiles, and $32$ kernel-checked unsatisfiability modules refute the remaining $29$ profiles. Discharging the length-seven hypothesis in FG030 yields unconditional Lean-verified bounds $D(8,2)\ge 22$ and $D(9,2)\ge 35$, together with the separate conditional implication $D(8,2)\ge 23\implies D(9,2)\ge 36$. Lengths eight and nine are not established in this work.
+\end{abstract}
+
+\maketitle
+
+Let $X$ be a finite set, let $A\subseteq X$ be a subset of cardinality $n\ge 0$, and let $2^{X}$ denote the family of subsets of $X$. A family $C\subseteq 2^{X}$ \emph{covers $A$ downward within radius two} if for every subset $x\subseteq A$ there exists $c\in C$ such that $x\subseteq c$ and $|c\setminus x|\le 2$. Put $[n]=\{0,1,\dots,n-1\}$, and identify each subset $c\subseteq [n]$ with the binary word of length $n$ whose support is $c$, written in bitmask form as $\sum_{i\in c}2^i$. Define
+\[
+D(n,2) = \min\bigl\{|C| : C\subseteq 2^{[n]} \text{ covers } [n] \text{ downward within radius two}\bigr\}.
+\]
+This minimum is finite for every $n\ge 0$ because $2^{[n]}$ covers $[n]$, and $D(n,2)=1$ for $0\le n\le 2$ because $\{[n]\}$ covers every subset of $[n]$. If $C\subseteq 2^{X}$ covers an $n$-element set $A\subseteq X$, then replacing each $c\in C$ by $c\cap A$ gives a family in $2^{A}$ of cardinality at most $|C|$ that still covers $A$, since $x\subseteq A$ and $x\subseteq c$ imply $x\subseteq c\cap A$ and $|(c\cap A)\setminus x|\le |c\setminus x|\le 2$. Reindexing $A$ along a bijection to $[n]$ therefore gives $|C|\ge D(n,2)$. For $C\subseteq 2^{[n]}$ and $0\le i\le n$, let $a_i(C)=|\{c\in C : |c|=i\}|$, and call $(a_0(C),a_1(C),\dots,a_n(C))$ the \emph{weight profile} of $C$. When $C$ is clear from context, write $a_i$ for $a_i(C)$.
+
+This work is a formal verification, not a new discovery. Contribution~40 of Kurz's research supplement~\cite{supplement} already reports $D(7,2)=14$ and $D(8,2)=23$. Building directly on FG030~\cite{gaur2026asymmetricprofiles} without modifying it, we replace the length-seven lower-bound input with a kernel-checked proof in Lean~4. Earlier, Cooper, Ellis, and Kahng~\cite{CooperEllisKahng2002} tabulated the bounds $13\le D(7,2)\le 15$, $20\le D(8,2)\le 25$, and $32\le D(9,2)\le 46$ (Table~1 of the arXiv version). FG030 formalized the exact values $D(3,2)=2$, $D(4,2)=3$, $D(5,2)=5$, and $D(6,2)=8$, an explicit $14$-word covering family on $[7]$, unconditional bounds at lengths seven through nine, and conditional reductions from $D(7,2)\ge 14$ to $D(8,2)\ge 22$, $D(9,2)\ge 35$, and $D(8,2)\ge 23\implies D(9,2)\ge 36$.
+
+\begin{theorem}
+\label{thm:main}
+For every finite set $X$, every subset $A\subseteq X$ with $|A|=7$, and every family $C\subseteq 2^{X}$ that covers $A$ downward within radius two, we have $|C|\ge 14$. On $[7]$, there exists a covering family of cardinality $14$, so $D(7,2)=14$.
+\end{theorem}
+
+\begin{corollary}
+\label{cor:higher}
+Let $X$ be a finite set, let $A\subseteq X$, and let $C\subseteq 2^{X}$ cover $A$ downward within radius two.
+\begin{enumerate}
+\item If $|A|=8$, then $|C|\ge 22$. In particular, $D(8,2)\ge 22$.
+\item If $|A|=9$, then $|C|\ge 35$. In particular, $D(9,2)\ge 35$.
+\item \emph{(Conditional.)} If $|A|=9$ and every family $D\subseteq 2^{X}$ that covers an $8$-element subset $B\subseteq X$ downward within radius two satisfies $|D|\ge 23$, then $|C|\ge 36$. Equivalently, $D(8,2)\ge 23$ implies $D(9,2)\ge 36$.
+\end{enumerate}
+\end{corollary}
+
+Table~\ref{tab:intervals} compares the intervals from~\cite{CooperEllisKahng2002} and the unconditional Lean-verified intervals before and after discharging $D(7,2)\ge 14$. It records partial formalization progress on Problem~F40 in~\cite{supplement}.
+
+\begin{table}[ht]
+\centering
+\caption{Intervals for $D(n,2)$ from Cooper, Ellis, and Kahng~\cite{CooperEllisKahng2002} (CEK) alongside unconditional Lean-verified intervals before and after formally verifying $D(7,2)\ge 14$. Contribution~40 of~\cite{supplement} also reports $D(8,2)=23$, and $D(8,2)\ge 23$ is not proved in this work. The conditional implication $D(8,2)\ge 23\implies D(9,2)\ge 36$ appears separately in Corollary~\ref{cor:higher}(3).}
+\label{tab:intervals}
+\small
+\begin{tabular}{rllll}
+\toprule
+Length $n$ & CEK~\cite{CooperEllisKahng2002} & Before (FG030) & After this work & Status \\
+\midrule
+7 & $13$--$15$ & $13$--$14$ & $14$ (exact) & Closed \\
+8 & $20$--$25$ & $20$--$23$ & $22$--$23$ & Not established in this work \\
+9 & $32$--$46$ & $33$--$40$ & $35$--$40$ & Not established in this work \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exclusion argument}
+
+The profile reduction rests on the rank and puncturing inequalities proved in FG030.
+
+\begin{proposition}[FG030~\cite{gaur2026asymmetricprofiles}]
+\label{prop:profile}
+For every $n\ge 0$ and every family $C\subseteq 2^{[n]}$ covering $[n]$ downward within radius two, we have $a_n=1$ and, for all $0\le r\le n$ and $0\le j\le n$,
+\[
+\binom{n}{r} \le \sum_{i=r}^{\min(n,r+2)} \binom{i}{r} a_i,
+\qquad
+\binom{n}{j} D(n-j,2) \le \sum_{i=0}^{n} \binom{i}{j} a_i.
+\]
+\end{proposition}
+
+Let $C\subseteq 2^{[7]}$ cover $[7]$ downward within radius two with $|C|\le 13$. Since $D(7,2)\ge 13$ by FG030~\cite{gaur2026asymmetricprofiles}, we have $|C|=13$. Also $0\le a_i\le \binom{7}{i}$ for each $i$, so only finitely many integer tuples $(a_0,\dots,a_7)$ satisfy $\sum_{i=0}^{7} a_i=13$. Substituting $n=7$, $a_7=1$, the exact values $D(3,2)=2$, $D(4,2)=3$, $D(5,2)=5$, and $D(6,2)=8$ from FG030~\cite{gaur2026asymmetricprofiles}, and $D(k,2)=1$ for $0\le k\le 2$ into Proposition~\ref{prop:profile} yields a finite integer linear system. Exhaustive enumeration checked in Lean (Section~\ref{sec:verification}) restricts $(a_0,\dots,a_7)$ to the $37$ profiles listed in Table~\ref{tab:profiles}. We eliminate all $37$ profiles via Lemmas~\ref{lem:edge}, \ref{lem:layout}, and~\ref{lem:unsat}.
+
+\begin{lemma}
+\label{lem:edge}
+No family $C\subseteq 2^{[7]}$ covering $[7]$ downward within radius two satisfies $a_2\le 1$, $a_3=3$, and $a_4=2$.
+\end{lemma}
+
+\begin{proof}
+Assume for a contradiction that such a family $C$ exists. Let $E$ be the set of all $2$-element subsets (edges) of $[7]$, so $|E|=\binom{7}{2}=21$. A codeword $c\in C$ covers an edge $e\in E$ if and only if $e\subseteq c$ and $|c|-2\le 2$, so only codewords in $\mathcal{F}=\{c\in C : |c|\in\{2,3,4\}\}$ can cover edges. For each $e\in E$, let $m(e)=|\{c\in\mathcal{F} : e\subseteq c\}|$. Because $C$ covers $[7]$, every edge satisfies $m(e)\ge 1$.
+
+Double counting pairs $(e,c)\in E\times\mathcal{F}$ with $e\subseteq c$ gives
+\[
+\sum_{e\in E} m(e) = \sum_{c\in\mathcal{F}} \binom{|c|}{2} = a_2\binom{2}{2} + a_3\binom{3}{2} + a_4\binom{4}{2} = a_2 + 9 + 12 = 21 + a_2.
+\]
+Subtracting $|E|=21$ produces
+\begin{equation}
+\label{eq:edge-slack}
+\sum_{e\in E}\bigl(m(e)-1\bigr) = a_2 \le 1,
+\end{equation}
+where every summand $m(e)-1$ is a nonnegative integer.
+
+For each vertex $x\in [7]$ and $k\in\{2,3,4\}$, set $n_k(x)=|\{c\in C : |c|=k,\ x\in c\}|$ and define $d(x)=\sum_{e\in E:\,x\in e} m(e)$. Double counting pairs $(e,c)\in E\times\mathcal{F}$ with $x\in e\subseteq c$ yields $d(x)=n_2(x)+2n_3(x)+3n_4(x)$, since each codeword $c\in\mathcal{F}$ containing $x$ contains exactly $|c|-1$ edges incident to $x$. Because $x$ belongs to exactly $6$ edges of $E$, we also have $d(x)-6=\sum_{e\in E:\,x\in e}(m(e)-1)$.
+
+Let $w_1,w_2\in C$ be the two distinct codewords of cardinality $4$. By inclusion-exclusion in $[7]$,
+\[
+|w_1\cap w_2| = |w_1| + |w_2| - |w_1\cup w_2| \ge 4 + 4 - 7 = 1.
+\]
+Every edge $e\subseteq w_1\cap w_2$ belongs to both $w_1$ and $w_2$, so $m(e)-1\ge 1$. By~\eqref{eq:edge-slack}, $\binom{|w_1\cap w_2|}{2}\le a_2\le 1$. Because $\binom{r}{2}\ge 3$ for all $r\ge 3$, we have $|w_1\cap w_2|\in\{1,2\}$.
+
+Put $S=(w_1\cup w_2)\setminus(w_1\cap w_2)$. Then $|S|=8-2|w_1\cap w_2|$, and every vertex $x\in S$ satisfies $n_4(x)=1$. If a vertex $x\in S$ satisfies $d(x)=6$, then $n_2(x)+2n_3(x)=3$, so $n_2(x)$ is odd and hence $n_2(x)\ge 1$.
+
+Suppose $a_2=0$. Equation~\eqref{eq:edge-slack} forces $m(e)=1$ for every $e\in E$, giving $d(x)=6$ for all $x\in [7]$. It also forces $|w_1\cap w_2|=1$, so $|S|=6>0$. Any vertex $x\in S$ then satisfies $n_2(x)\ge 1$, contradicting $\sum_{x\in [7]}n_2(x)=2a_2=0$.
+
+Suppose $a_2=1$. Equation~\eqref{eq:edge-slack} yields a unique edge $e^*\in E$ with $m(e^*)=2$, while $m(e)=1$ for every $e\in E\setminus\{e^*\}$. Consequently $d(x)=6$ for all $x\in [7]\setminus e^*$. If $|w_1\cap w_2|=2$, then $w_1\cap w_2$ is an edge contained in both $w_1$ and $w_2$, so $e^*=w_1\cap w_2$ is disjoint from $S$ and $|S\setminus e^*|=|S|=4$. If $|w_1\cap w_2|=1$, then $|S|=6$ and $|S\setminus e^*|\ge 6-|e^*|=4$. In either case, at least $4$ vertices $x\in S\setminus e^*$ satisfy $n_2(x)\ge 1$, so $4\le \sum_{x\in [7]}n_2(x)=2a_2=2$, a contradiction.
+\end{proof}
+
+Each permutation $\pi\in S_7$ acts on subsets by $\pi(c)=\{\pi(i):i\in c\}$ and on families by $\pi(C)=\{\pi(c):c\in C\}$. This action preserves both downward radius-two coverage of $[7]$ and the weight profile of $C$.
+
+\begin{lemma}
+\label{lem:layout}
+Let $C\subseteq 2^{[7]}$ cover $[7]$ downward within radius two.
+\begin{enumerate}
+\item If $(a_0,a_1,a_2,a_3)=(0,0,1,2)$, then there exists $\pi\in S_7$ such that $\pi(C)$ contains either $\{\{0,1\},\{1,2,3\},\{4,5,6\}\}$ or $\{\{0,1\},\{2,3,4\},\{4,5,6\}\}$.
+\item If $(a_0,a_1,a_2,a_3)=(0,0,2,1)$, then there exists $\pi\in S_7$ such that $\pi(C)$ contains $\{\{0,1\},\{2,3\},\{4,5,6\}\}$.
+\item If $(a_0,a_1,a_2,a_3)=(0,1,0,2)$, then there exists $\pi\in S_7$ such that $\pi(C)$ contains $\{\{0\},\{1,2,3\},\{4,5,6\}\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each singleton target $\{i\}\subseteq [7]$ must be covered by some $c\in C$ with $i\in c$ and $|c|-1\le 2$, so $|c|\in\{1,2,3\}$. The union of all codewords of cardinality $1$, $2$, or $3$ therefore equals $[7]$.
+
+For~(1), let $u$ be the unique codeword of size $2$, and let $v_1,v_2$ be the two distinct codewords of size $3$. Since $a_1=0$, we have $u\cup v_1\cup v_2=[7]$. Inclusion-exclusion yields
+\[
+7 = |u| + |v_1\cup v_2| - |(v_1\cup v_2)\cap u| = 2 + \bigl(6-|v_1\cap v_2|\bigr) - |(v_1\cup v_2)\cap u|,
+\]
+so $|v_1\cap v_2| + |(v_1\cup v_2)\cap u| = 1$. Since both terms are nonnegative integers, there are two cases.
+\begin{itemize}
+\item If $|v_1\cap v_2|=0$ and $|(v_1\cup v_2)\cap u|=1$, then $(v_1\cap u)\cap(v_2\cap u)=\emptyset$, so exactly one of $v_1,v_2$ meets $u$ in a single element. Relabeling $v_1,v_2$ if needed, take $|v_1\cap u|=1$ and $|v_2\cap u|=0$. The sets $u\setminus v_1$, $u\cap v_1$, $v_1\setminus u$, and $v_2$ are pairwise disjoint of sizes $1,1,2,3$, so they partition $[7]$. Choosing $\pi\in S_7$ sending them to $\{0\}$, $\{1\}$, $\{2,3\}$, and $\{4,5,6\}$ gives $\pi(u)=\{0,1\}$, $\pi(v_1)=\{1,2,3\}$, and $\pi(v_2)=\{4,5,6\}$.
+\item If $|v_1\cap v_2|=1$ and $|(v_1\cup v_2)\cap u|=0$, then $u$, $v_1\setminus v_2$, $v_1\cap v_2$, and $v_2\setminus v_1$ are pairwise disjoint of sizes $2,2,1,2$, so they partition $[7]$. Choosing $\pi\in S_7$ sending them to $\{0,1\}$, $\{2,3\}$, $\{4\}$, and $\{5,6\}$ gives $\pi(u)=\{0,1\}$, $\pi(v_1)=\{2,3,4\}$, and $\pi(v_2)=\{4,5,6\}$.
+\end{itemize}
+
+For~(2), let $u_1,u_2$ be the two distinct codewords of size $2$ and $v$ the unique codeword of size $3$. Since $a_1=0$, we have $u_1\cup u_2\cup v=[7]$. Because $|u_1|+|u_2|+|v|=2+2+3=7$, the three sets are pairwise disjoint. A permutation $\pi\in S_7$ sending them to $\{0,1\}$, $\{2,3\}$, and $\{4,5,6\}$ satisfies the claim.
+
+For~(3), let $u$ be the unique codeword of size $1$ and $v_1,v_2$ the two distinct codewords of size $3$. Since $a_2=0$, we have $u\cup v_1\cup v_2=[7]$. Because $|u|+|v_1|+|v_2|=1+3+3=7$, the three sets are pairwise disjoint. A permutation $\pi\in S_7$ sending them to $\{0\}$, $\{1,2,3\}$, and $\{4,5,6\}$ satisfies the claim.
+\end{proof}
+
+\begin{lemma}
+\label{lem:unsat}
+None of the $29$ profiles in Table~\ref{tab:profiles} labeled \emph{Pin-2}, \emph{Pin-1}, or \emph{Unp.} admits a family $C\subseteq 2^{[7]}$ covering $[7]$ downward within radius two.
+\end{lemma}
+
+% TODO: Fill in the cardinality-constraint encoding, the w6 symmetry-breaking clauses,
+% the difference between base_w6 and opt_w6 CNF generation, the exact CaDiCaL version,
+% and whether all 32 ProofP*.lean modules share the header of ProofP10OptW6.lean.
+Lemma~\ref{lem:unsat} is a Lean-checked computational dependency rather than a hand proof. Each residual case is encoded as a Boolean satisfiability instance in DIMACS CNF format whose first $128$ variables represent codeword membership for the subsets $c\subseteq [7]$, indexed by $1+\sum_{i\in c}2^i$. The first $128$ clauses enforce downward radius-two coverage of every target $x\subseteq [7]$: each target gives one positive clause over all supersets $c\supseteq x$ with $|c\setminus x|\le 2$, containing $\sum_{d=0}^{\min(2,7-|x|)}\binom{7-|x|}{d}$ literals (for example, $29$ literals for $x=\emptyset$, $22$ for $x=\{0\}$, and $4$ for $x=\{0,1,2,3,4\}$). Auxiliary variables and additional clauses encode the fixed weight-profile cardinalities and symmetry-breaking restrictions.
+
+For the three \emph{Pin-2} profiles, Lemma~\ref{lem:layout}(1) splits each profile into two subproblems by fixing the three corresponding low-weight codewords ($6$ certificates). For the six \emph{Pin-1} profiles, Lemma~\ref{lem:layout}(2)--(3) fixes the three low-weight codewords in a single subproblem ($6$ certificates). For the remaining $20$ \emph{Unp.} profiles, no low-weight layout pinning is applied. Two certificate runs (indexed in Section~\ref{sec:verification} as \texttt{base\_w6} for $12$ profiles and \texttt{opt\_w6} for $8$ profiles) were generated, and the smaller trimmed certificate was selected for each profile. The instances are solved with CaDiCaL to produce LRAT unsatisfiability proofs, which a C++ tool trims and translates into $32$ standalone Lean~4 proof modules checked directly by the Lean kernel. No external solver or certificate checker is trusted by the final theorem. Together with the $8$ profiles eliminated by Lemma~\ref{lem:edge}, this rules out all $37$ profiles in Table~\ref{tab:profiles}.
+
+\begin{table}[htbp]
+\centering
+\caption{The $37$ surviving weight profiles $(a_0,a_1,a_2,a_3,a_4,a_5,a_6,a_7)$ for $n=7$ and $|C|=13$, with their elimination method: $8$ \emph{Edge} (Lemma~\ref{lem:edge}), $3$ \emph{Pin-2} (Lemma~\ref{lem:layout}(1), two branches each), $6$ \emph{Pin-1} (Lemma~\ref{lem:layout}(2)--(3), one branch each), and $20$ \emph{Unp.} (unpinned certificates, $12$ via \texttt{base\_w6} and $8$ via \texttt{opt\_w6}).}
+\label{tab:profiles}
+\footnotesize
+\begin{tabular}{rll@{\hspace{1.4em}}rll@{\hspace{1.4em}}rll}
+\toprule
+Idx & Profile & Method & Idx & Profile & Method & Idx & Profile & Method \\
+\midrule
+00 & \texttt{00123331} & Pin-2 & 13 & \texttt{00142321} & Unp.  & 25 & \texttt{01024231} & Unp. \\
+01 & \texttt{00123421} & Pin-2 & 14 & \texttt{00213331} & Pin-1 & 26 & \texttt{01024321} & Unp. \\
+02 & \texttt{00123511} & Pin-2 & 15 & \texttt{00213421} & Pin-1 & 27 & \texttt{01024411} & Unp. \\
+03 & \texttt{00124231} & Unp.  & 16 & \texttt{00213511} & Pin-1 & 28 & \texttt{01025221} & Unp. \\
+04 & \texttt{00124321} & Unp.  & 17 & \texttt{00214231} & Unp.  & 29 & \texttt{01032331} & Edge \\
+05 & \texttt{00124411} & Unp.  & 18 & \texttt{00214321} & Unp.  & 30 & \texttt{01032421} & Edge \\
+06 & \texttt{00125221} & Unp.  & 19 & \texttt{00214411} & Unp.  & 31 & \texttt{01032511} & Edge \\
+07 & \texttt{00132331} & Edge  & 20 & \texttt{00215221} & Unp.  & 32 & \texttt{01033231} & Unp. \\
+08 & \texttt{00132421} & Edge  & 21 & \texttt{00223321} & Unp.  & 33 & \texttt{01033321} & Unp. \\
+09 & \texttt{00132511} & Edge  & 22 & \texttt{01023331} & Pin-1 & 34 & \texttt{10032331} & Edge \\
+10 & \texttt{00133231} & Unp.  & 23 & \texttt{01023421} & Pin-1 & 35 & \texttt{10032421} & Edge \\
+11 & \texttt{00133321} & Unp.  & 24 & \texttt{01023511} & Pin-1 & 36 & \texttt{10033231} & Unp. \\
+12 & \texttt{00134221} & Unp.  &    &                   &       &    &                   &      \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Attainment and completion of the proofs}
+
+The matching upper bound $D(7,2)\le 14$ comes from the explicit $14$-word family on $[7]$ formalized in FG030~\cite{gaur2026asymmetricprofiles}, listed in bitmask order as
+\[
+\{6,\, 47,\, 49,\, 53,\, 59,\, 75,\, 87,\, 92,\, 103,\, 104,\, 114,\, 125,\, 126,\, 127\},
+\]
+or as subsets of $[7]$:
+\begin{align*}
+&\{1,2\},\ \{0,1,2,3,5\},\ \{0,4,5\},\ \{0,2,4,5\},\ \{0,1,3,4,5\},\\
+&\{0,1,3,6\},\ \{0,1,2,4,6\},\ \{2,3,4,6\},\ \{0,1,2,5,6\},\ \{3,5,6\},\\
+&\{1,4,5,6\},\ \{0,2,3,4,5,6\},\ \{1,2,3,4,5,6\},\ [7].
+\end{align*}
+This family has weight profile $(0,0,1,2,4,4,2,1)$. Verification that it covers every subset of $[7]$ downward within radius two is carried out in Lean inside FG030~\cite{gaur2026asymmetricprofiles} and is cited here rather than re-proved.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:higher}]
+Let $X$ be a finite set, let $A\subseteq X$ satisfy $|A|=7$, and let $C\subseteq 2^{X}$ cover $A$ downward within radius two. Assume for a contradiction that $|C|\le 13$. Projecting each codeword onto $A$ and reindexing $A$ along a bijection to $[7]$ produces a covering family $C'\subseteq 2^{[7]}$ with $|C'|\le |C|\le 13$. By FG030~\cite{gaur2026asymmetricprofiles}, $|C'|\ge D(7,2)\ge 13$, which forces $|C'|=13$ and $a_7(C')=1$. Thus Table~\ref{tab:profiles} applies. Profiles \texttt{07}--\texttt{09}, \texttt{29}--\texttt{31}, \texttt{34}, and \texttt{35} contradict Lemma~\ref{lem:edge}. The remaining $29$ profiles contradict Lemma~\ref{lem:unsat}, using Lemma~\ref{lem:layout} on the nine profiles labeled \emph{Pin-2} and \emph{Pin-1}. Hence $|C|\ge 14$. Combining this lower bound with the $14$-word code above proves $D(7,2)=14$, establishing Theorem~\ref{thm:main}.
+
+Corollary~\ref{cor:higher} follows directly by supplying the length-seven lower bound from Theorem~\ref{thm:main} as the hypothesis of the three verified conditional reductions in FG030~\cite{gaur2026asymmetricprofiles}. For the equivalence in Corollary~\ref{cor:higher}(3), suppose first that $D(8,2)\ge 23$. For any $8$-element subset $B\subseteq X$ and any cover $D\subseteq 2^{X}$ of $B$, projecting onto $B$ and reindexing to $[8]$ gives $|D|\ge D(8,2)\ge 23$. Conversely, suppose every cover of an $8$-element subset of $X$ has cardinality at least $23$. Since $|A|=9$, choose an $8$-element subset $B\subseteq A$ and a bijection $\phi\colon [8]\to B$. Carrying any cover $D_0\subseteq 2^{[8]}$ of $[8]$ forward along $c\mapsto\phi(c)$ yields a cover of $B$ inside $2^{X}$ of the same cardinality $|D_0|$, so $|D_0|\ge 23$ and hence $D(8,2)\ge 23$.
+\end{proof}
+
+\begin{remark}
+The hypothesis $D(8,2)\ge 23$ in Corollary~\ref{cor:higher}(3) is not proved here. The exact values of $D(8,2)$ and $D(9,2)$ are not established in this work (with unconditional Lean-verified intervals $22\le D(8,2)\le 23$ and $35\le D(9,2)\le 40$), so Problem~F40 is only partially verified here.
+\end{remark}
+
+\section{Verification and provenance}
+\label{sec:verification}
+
+The formalization builds under Lean~4.36.0 in the repository \url{https://github.com/pragyaangaur/discrete-geometry}, leaving FG030 unchanged. The relevant paths are:
+\begin{itemize}
+\item FG030 manuscript:\newline
+\path{finite-geometry/manuscripts/asymmetric-cover-profiles/}
+\item FG030 Lean source:\newline
+\path{lean/DiscreteGeometry/FiniteGeometry/AsymmetricCover.lean}
+\item This manuscript and README:\newline
+\path{finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/}
+\item Axiom audit file:\newline
+\path{lean/DiscreteGeometry/FiniteGeometryAxioms.lean}
+\end{itemize}
+Table~\ref{tab:map} maps each statement in this paper to its Lean declaration and module under \path{lean/DiscreteGeometry/FiniteGeometry/}. In Table~\ref{tab:profiles}, \emph{Edge}, \emph{Pin-2}, and \emph{Pin-1} correspond to the Lean routes \texttt{edgeLemma}, \texttt{opt\_L0L1}, and \texttt{opt\_L0}, while \emph{Unp.} groups \texttt{base\_w6} (indices \texttt{03}--\texttt{06}, \texttt{17}--\texttt{20}, \texttt{25}--\texttt{28}) and \texttt{opt\_w6} (indices \texttt{10}--\texttt{13}, \texttt{21}, \texttt{32}, \texttt{33}, \texttt{36}).
+
+\begin{table}[ht]
+\centering
+\caption{Correspondence between statements in this manuscript and Lean declarations under \path{lean/DiscreteGeometry/FiniteGeometry/}.}
+\label{tab:map}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper statement & Lean declaration & Module \\
+\midrule
+Theorem~\ref{thm:main} (lower, $[7]$) & \texttt{profile\_cases\_13}, & \texttt{AsymmetricCoverExact.lean} \\
+ & \texttt{lower7\_fin7} & \\
+Theorem~\ref{thm:main} (lower, general $A$) & \texttt{lower7\_exact} & \texttt{AsymmetricCoverExact.lean} \\
+Theorem~\ref{thm:main} (exact $D(7,2)=14$) & \texttt{minimum7} & \texttt{AsymmetricCoverExact.lean} \\
+Corollary~\ref{cor:higher}(1) ($D(8,2)\ge 22$) & \texttt{lower8\_exact} & \texttt{AsymmetricCoverExact.lean} \\
+Corollary~\ref{cor:higher}(2) ($D(9,2)\ge 35$) & \texttt{lower9\_exact} & \texttt{AsymmetricCoverExact.lean} \\
+Corollary~\ref{cor:higher}(3) (conditional) & \texttt{lower9\_from8} & \texttt{AsymmetricCoverExact.lean} \\
+Transfer from $A$ to $[7]$ & \texttt{covers\_fin7\_of\_card\_eq} & \texttt{AsymmetricCoverBridge.lean} \\
+$37$-profile classification & \texttt{classify\_profile\_fin7} & \texttt{AsymmetricCoverCore.lean} \\
+Lemma~\ref{lem:edge} & \texttt{no\_cover\_edge\_lemma} & \texttt{AsymmetricCoverEdge.lean} \\
+Lemma~\ref{lem:layout}(1)--(3) & \texttt{layout\_0012}, \texttt{layout\_0021}, & \texttt{AsymmetricCoverEdge.lean} \\
+ & \texttt{layout\_0102} & \\
+Lemma~\ref{lem:unsat} ($32$ modules) & \texttt{unsat\_P*} & \texttt{AsymmetricCoverUnsat.lean}, \\
+ & & \texttt{AsymmetricCoverProofs/} \\
+FG030 inequalities and & \texttt{upper7}, \texttt{lower8\_from7}, & \texttt{AsymmetricCover.lean} (FG030) \\
+reductions (Prop.~\ref{prop:profile}) & \texttt{lower9\_from7}, \texttt{lower9\_conditional} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the generated pipeline, the baseline instance \texttt{p00\_00123331.cnf} has $651$ variables ($128$ codeword variables and $523$ auxiliary variables) and $1{,}176$ clauses ($128$ covering clauses and $1{,}048$ remaining constraint clauses). CaDiCaL (built under \path{cadicalBuild/}) emits LRAT traces that are trimmed by \path{lratTool.cpp} and compiled into the $32$ modules under \path{AsymmetricCoverProofs/}. Rather than running a verified LRAT checker inside Lean or invoking \texttt{native\_decide}, the inspected module \texttt{ProofP10OptW6.lean} encodes its trimmed variables in a three-level $8$-ary record of propositions (\texttt{Vars := T8 (T8 P8)}, providing $8^3=512$ \texttt{Prop} slots) and bundles clauses in groups of eight (\texttt{G1\_0}, \texttt{G1\_1}, \ldots) in continuation-passing form $(\ell_1\to\bot)\to\cdots\to(\ell_k\to\bot)\to\bot$. That module sets \texttt{autoImplicit false}, \texttt{maxRecDepth 20000}, and \texttt{maxHeartbeats 0} so the Lean~4 kernel type-checks the proof terms directly.
+
+The seven public endpoints registered in \path{lean/DiscreteGeometry/FiniteGeometryAxioms.lean} depend exclusively on the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Transitive axiom traversal covers all companion modules and all $32$ certificate modules under \path{AsymmetricCoverProofs/}. Certificate line counts, byte totals, top-level SHA-256 checksums, and replay commands are recorded in the local \texttt{README.md}.
+
+Several limitations apply. First, this work formally verifies a previously reported value ($D(7,2)=14$) rather than discovering a new mathematical bound. Second, the Lean theorems establish Theorem~\ref{thm:main} and Corollary~\ref{cor:higher} relative to the formalized covering predicate \texttt{Covers} in FG030. Third, this is not a systematic literature check. Only three sources were consulted: Cooper, Ellis, and Kahng~\cite{CooperEllisKahng2002}, FG030~\cite{gaur2026asymmetricprofiles}, and Contribution~40 of Kurz's supplement~\cite{supplement}. No priority claim is made. Fourth, Contribution~40 of~\cite{supplement} reports $D(7,2)=14$ and $D(8,2)=23$. The computational method used there was not inspected from the supplement text when preparing this note, and the present formalization verifies only the length-seven value inside the Lean~4 kernel.
+
+\paragraph{Acknowledgments.}
+The author thanks Pragyaan Gaur for the FG030 formalization~\cite{gaur2026asymmetricprofiles} and the problem formulation in the discrete-geometry repository.
+
+\paragraph{AI assistance disclosure.}
+AI assistance was used in designing proof reductions, writing Lean formalization scripts, and drafting this manuscript. All theorem statements, definitions, and proof artifacts are tied to the Lean~4.36.0 kernel checks documented in the accompanying \texttt{README.md}.
+
+\begin{thebibliography}{3}
+\bibitem{CooperEllisKahng2002} J.~N. Cooper, R.~B. Ellis, and A.~B. Kahng, \emph{Asymmetric binary covering codes}, J. Combin. Theory Ser. A \textbf{100} (2002), no.~2, 232--249, doi:10.1006/jcta.2002.3290, arXiv:math/0309081.
+\bibitem{gaur2026asymmetricprofiles} P. Gaur, \emph{Formal Weight-Profile Bounds and Small Binary Asymmetric Covering Codes}, research manuscript, FG030, 2026.
+\bibitem{supplement} S. Kurz et al., \emph{Forty-Two Problems in Finite Geometry and Codes}, research supplement, Contribution~40, pp.~173--174, 2026.
+\end{thebibliography}
+
+\end{document}

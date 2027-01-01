@@ -603,6 +603,13 @@ import FiniteGeometry
 #print axioms FiniteGeometry.AsymmetricCover.code9_covers
 #print axioms FiniteGeometry.AsymmetricCover.code9_card
 #print axioms FiniteGeometry.AsymmetricCover.upper9
+#print axioms FiniteGeometry.AsymmetricCover.profile_cases_13
+#print axioms FiniteGeometry.AsymmetricCover.lower7_fin7
+#print axioms FiniteGeometry.AsymmetricCover.lower7_exact
+#print axioms FiniteGeometry.AsymmetricCover.minimum7
+#print axioms FiniteGeometry.AsymmetricCover.lower8_exact
+#print axioms FiniteGeometry.AsymmetricCover.lower9_exact
+#print axioms FiniteGeometry.AsymmetricCover.lower9_from8
 #print axioms FiniteGeometry.RankMetricExtension.cover_kernel_intersection
 #print axioms FiniteGeometry.RankMetricExtension.cover_pair_separate
 #print axioms FiniteGeometry.RankMetricExtension.cover_triple_relation

@@ -1,0 +1,998 @@
+{
+  "profileCount": 37,
+  "routeCounts": {
+    "edgeLemma": 8,
+    "base_w6": 12,
+    "opt_w6": 8,
+    "opt_L0L1": 3,
+    "opt_L0": 6
+  },
+  "lratFileCount": 32,
+  "all37BaseLines": 250035,
+  "all37BaseBytes": 38845251,
+  "nonEdgeBaseLines": 179186,
+  "nonEdgeBaseBytes": 28081329,
+  "hybridTotalLines": 34694,
+  "hybridTotalBytes": 4355540,
+  "largestHybridLrat": {
+    "idx": 3,
+    "path": "stage3Out/base_p03_00124231.trim.lrat",
+    "lines": 5467,
+    "bytes": 765464
+  },
+  "profiles": [
+    {
+      "idx": 0,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        1
+      ],
+      "tag": "00123331",
+      "route": "opt_L0L1",
+      "cnfPaths": [
+        "stage3Out/opt_p00_00123331_L0.cnf",
+        "stage3Out/opt_p00_00123331_L1.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p00_00123331_L0.trim.lrat",
+        "stage3Out/opt_p00_00123331_L1.trim.lrat"
+      ],
+      "baseLines": 34335,
+      "baseBytes": 5927035,
+      "optLines": 709,
+      "optBytes": 67223,
+      "hybridLines": 709,
+      "hybridBytes": 67223
+    },
+    {
+      "idx": 1,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tag": "00123421",
+      "route": "opt_L0L1",
+      "cnfPaths": [
+        "stage3Out/opt_p01_00123421_L0.cnf",
+        "stage3Out/opt_p01_00123421_L1.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p01_00123421_L0.trim.lrat",
+        "stage3Out/opt_p01_00123421_L1.trim.lrat"
+      ],
+      "baseLines": 31985,
+      "baseBytes": 5381847,
+      "optLines": 824,
+      "optBytes": 88438,
+      "hybridLines": 824,
+      "hybridBytes": 88438
+    },
+    {
+      "idx": 2,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        5,
+        1,
+        1
+      ],
+      "tag": "00123511",
+      "route": "opt_L0L1",
+      "cnfPaths": [
+        "stage3Out/opt_p02_00123511_L0.cnf",
+        "stage3Out/opt_p02_00123511_L1.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p02_00123511_L0.trim.lrat",
+        "stage3Out/opt_p02_00123511_L1.trim.lrat"
+      ],
+      "baseLines": 40849,
+      "baseBytes": 6872868,
+      "optLines": 780,
+      "optBytes": 71775,
+      "hybridLines": 780,
+      "hybridBytes": 71775
+    },
+    {
+      "idx": 3,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        4,
+        2,
+        3,
+        1
+      ],
+      "tag": "00124231",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p03_00124231.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p03_00124231.trim.lrat"
+      ],
+      "baseLines": 5467,
+      "baseBytes": 765464,
+      "optLines": 7592,
+      "optBytes": 803669,
+      "hybridLines": 5467,
+      "hybridBytes": 765464
+    },
+    {
+      "idx": 4,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        4,
+        3,
+        2,
+        1
+      ],
+      "tag": "00124321",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p04_00124321.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p04_00124321.trim.lrat"
+      ],
+      "baseLines": 3633,
+      "baseBytes": 436938,
+      "optLines": 18093,
+      "optBytes": 1950335,
+      "hybridLines": 3633,
+      "hybridBytes": 436938
+    },
+    {
+      "idx": 5,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        4,
+        4,
+        1,
+        1
+      ],
+      "tag": "00124411",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p05_00124411.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p05_00124411.trim.lrat"
+      ],
+      "baseLines": 933,
+      "baseBytes": 102428,
+      "optLines": 8743,
+      "optBytes": 885037,
+      "hybridLines": 933,
+      "hybridBytes": 102428
+    },
+    {
+      "idx": 6,
+      "profile": [
+        0,
+        0,
+        1,
+        2,
+        5,
+        2,
+        2,
+        1
+      ],
+      "tag": "00125221",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p06_00125221.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p06_00125221.trim.lrat"
+      ],
+      "baseLines": 351,
+      "baseBytes": 38415,
+      "optLines": 25443,
+      "optBytes": 2912569,
+      "hybridLines": 351,
+      "hybridBytes": 38415
+    },
+    {
+      "idx": 7,
+      "profile": [
+        0,
+        0,
+        1,
+        3,
+        2,
+        3,
+        3,
+        1
+      ],
+      "tag": "00132331",
+      "route": "edgeLemma",
+      "cnfPaths": [],
+      "lratPaths": [],
+      "baseLines": 23630,
+      "baseBytes": 3852481,
+      "optLines": null,
+      "optBytes": null,
+      "hybridLines": 0,
+      "hybridBytes": 0
+    },
+    {
+      "idx": 8,
+      "profile": [
+        0,
+        0,
+        1,
+        3,
+        2,
+        4,
+        2,
+        1
+      ],
+      "tag": "00132421",
+      "route": "edgeLemma",
+      "cnfPaths": [],
+      "lratPaths": [],
+      "baseLines": 22514,
+      "baseBytes": 3521557,
+      "optLines": null,
+      "optBytes": null,
+      "hybridLines": 0,
+      "hybridBytes": 0
+    },
+    {
+      "idx": 9,
+      "profile": [
+        0,
+        0,
+        1,
+        3,
+        2,
+        5,
+        1,
+        1
+      ],
+      "tag": "00132511",
+      "route": "edgeLemma",
+      "cnfPaths": [],
+      "lratPaths": [],
+      "baseLines": 886,
+      "baseBytes": 76451,
+      "optLines": null,
+      "optBytes": null,
+      "hybridLines": 0,
+      "hybridBytes": 0
+    },
+    {
+      "idx": 10,
+      "profile": [
+        0,
+        0,
+        1,
+        3,
+        3,
+        2,
+        3,
+        1
+      ],
+      "tag": "00133231",
+      "route": "opt_w6",
+      "cnfPaths": [
+        "stage2Out/p10_00133231.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p10_00133231.trim.lrat"
+      ],
+      "baseLines": 1550,
+      "baseBytes": 226078,
+      "optLines": 1550,
+      "optBytes": 226078,
+      "hybridLines": 1550,
+      "hybridBytes": 226078
+    },
+    {
+      "idx": 11,
+      "profile": [
+        0,
+        0,
+        1,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "tag": "00133321",
+      "route": "opt_w6",
+      "cnfPaths": [
+        "stage2Out/p11_00133321.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p11_00133321.trim.lrat"
+      ],
+      "baseLines": 973,
+      "baseBytes": 130303,
+      "optLines": 973,
+      "optBytes": 130303,
+      "hybridLines": 973,
+      "hybridBytes": 130303
+    },
+    {
+      "idx": 12,
+      "profile": [
+        0,
+        0,
+        1,
+        3,
+        4,
+        2,
+        2,
+        1
+      ],
+      "tag": "00134221",
+      "route": "opt_w6",
+      "cnfPaths": [
+        "stage2Out/p12_00134221.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p12_00134221.trim.lrat"
+      ],
+      "baseLines": 201,
+      "baseBytes": 23664,
+      "optLines": 201,
+      "optBytes": 23664,
+      "hybridLines": 201,
+      "hybridBytes": 23664
+    },
+    {
+      "idx": 13,
+      "profile": [
+        0,
+        0,
+        1,
+        4,
+        2,
+        3,
+        2,
+        1
+      ],
+      "tag": "00142321",
+      "route": "opt_w6",
+      "cnfPaths": [
+        "stage2Out/p13_00142321.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p13_00142321.trim.lrat"
+      ],
+      "baseLines": 314,
+      "baseBytes": 35752,
+      "optLines": 314,
+      "optBytes": 35752,
+      "hybridLines": 314,
+      "hybridBytes": 35752
+    },
+    {
+      "idx": 14,
+      "profile": [
+        0,
+        0,
+        2,
+        1,
+        3,
+        3,
+        3,
+        1
+      ],
+      "tag": "00213331",
+      "route": "opt_L0",
+      "cnfPaths": [
+        "stage3Out/opt_p14_00213331_L0.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p14_00213331_L0.trim.lrat"
+      ],
+      "baseLines": 7989,
+      "baseBytes": 1167406,
+      "optLines": 367,
+      "optBytes": 32535,
+      "hybridLines": 367,
+      "hybridBytes": 32535
+    },
+    {
+      "idx": 15,
+      "profile": [
+        0,
+        0,
+        2,
+        1,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tag": "00213421",
+      "route": "opt_L0",
+      "cnfPaths": [
+        "stage3Out/opt_p15_00213421_L0.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p15_00213421_L0.trim.lrat"
+      ],
+      "baseLines": 8384,
+      "baseBytes": 1174676,
+      "optLines": 412,
+      "optBytes": 31582,
+      "hybridLines": 412,
+      "hybridBytes": 31582
+    },
+    {
+      "idx": 16,
+      "profile": [
+        0,
+        0,
+        2,
+        1,
+        3,
+        5,
+        1,
+        1
+      ],
+      "tag": "00213511",
+      "route": "opt_L0",
+      "cnfPaths": [
+        "stage3Out/opt_p16_00213511_L0.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p16_00213511_L0.trim.lrat"
+      ],
+      "baseLines": 7818,
+      "baseBytes": 1214873,
+      "optLines": 372,
+      "optBytes": 32277,
+      "hybridLines": 372,
+      "hybridBytes": 32277
+    },
+    {
+      "idx": 17,
+      "profile": [
+        0,
+        0,
+        2,
+        1,
+        4,
+        2,
+        3,
+        1
+      ],
+      "tag": "00214231",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p17_00214231.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p17_00214231.trim.lrat"
+      ],
+      "baseLines": 2165,
+      "baseBytes": 253666,
+      "optLines": 2613,
+      "optBytes": 305451,
+      "hybridLines": 2165,
+      "hybridBytes": 253666
+    },
+    {
+      "idx": 18,
+      "profile": [
+        0,
+        0,
+        2,
+        1,
+        4,
+        3,
+        2,
+        1
+      ],
+      "tag": "00214321",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p18_00214321.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p18_00214321.trim.lrat"
+      ],
+      "baseLines": 4274,
+      "baseBytes": 611258,
+      "optLines": 6160,
+      "optBytes": 658715,
+      "hybridLines": 4274,
+      "hybridBytes": 611258
+    },
+    {
+      "idx": 19,
+      "profile": [
+        0,
+        0,
+        2,
+        1,
+        4,
+        4,
+        1,
+        1
+      ],
+      "tag": "00214411",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p19_00214411.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p19_00214411.trim.lrat"
+      ],
+      "baseLines": 933,
+      "baseBytes": 100075,
+      "optLines": 7225,
+      "optBytes": 734950,
+      "hybridLines": 933,
+      "hybridBytes": 100075
+    },
+    {
+      "idx": 20,
+      "profile": [
+        0,
+        0,
+        2,
+        1,
+        5,
+        2,
+        2,
+        1
+      ],
+      "tag": "00215221",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p20_00215221.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p20_00215221.trim.lrat"
+      ],
+      "baseLines": 335,
+      "baseBytes": 39511,
+      "optLines": 13331,
+      "optBytes": 1489798,
+      "hybridLines": 335,
+      "hybridBytes": 39511
+    },
+    {
+      "idx": 21,
+      "profile": [
+        0,
+        0,
+        2,
+        2,
+        3,
+        3,
+        2,
+        1
+      ],
+      "tag": "00223321",
+      "route": "opt_w6",
+      "cnfPaths": [
+        "stage2Out/p21_00223321.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p21_00223321.trim.lrat"
+      ],
+      "baseLines": 512,
+      "baseBytes": 67656,
+      "optLines": 512,
+      "optBytes": 67656,
+      "hybridLines": 512,
+      "hybridBytes": 67656
+    },
+    {
+      "idx": 22,
+      "profile": [
+        0,
+        1,
+        0,
+        2,
+        3,
+        3,
+        3,
+        1
+      ],
+      "tag": "01023331",
+      "route": "opt_L0",
+      "cnfPaths": [
+        "stage3Out/opt_p22_01023331_L0.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p22_01023331_L0.trim.lrat"
+      ],
+      "baseLines": 7336,
+      "baseBytes": 979022,
+      "optLines": 316,
+      "optBytes": 30065,
+      "hybridLines": 316,
+      "hybridBytes": 30065
+    },
+    {
+      "idx": 23,
+      "profile": [
+        0,
+        1,
+        0,
+        2,
+        3,
+        4,
+        2,
+        1
+      ],
+      "tag": "01023421",
+      "route": "opt_L0",
+      "cnfPaths": [
+        "stage3Out/opt_p23_01023421_L0.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p23_01023421_L0.trim.lrat"
+      ],
+      "baseLines": 7956,
+      "baseBytes": 1133920,
+      "optLines": 325,
+      "optBytes": 27941,
+      "hybridLines": 325,
+      "hybridBytes": 27941
+    },
+    {
+      "idx": 24,
+      "profile": [
+        0,
+        1,
+        0,
+        2,
+        3,
+        5,
+        1,
+        1
+      ],
+      "tag": "01023511",
+      "route": "opt_L0",
+      "cnfPaths": [
+        "stage3Out/opt_p24_01023511_L0.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p24_01023511_L0.trim.lrat"
+      ],
+      "baseLines": 2322,
+      "baseBytes": 285731,
+      "optLines": 377,
+      "optBytes": 29753,
+      "hybridLines": 377,
+      "hybridBytes": 29753
+    },
+    {
+      "idx": 25,
+      "profile": [
+        0,
+        1,
+        0,
+        2,
+        4,
+        2,
+        3,
+        1
+      ],
+      "tag": "01024231",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p25_01024231.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p25_01024231.trim.lrat"
+      ],
+      "baseLines": 1946,
+      "baseBytes": 258297,
+      "optLines": 2402,
+      "optBytes": 284033,
+      "hybridLines": 1946,
+      "hybridBytes": 258297
+    },
+    {
+      "idx": 26,
+      "profile": [
+        0,
+        1,
+        0,
+        2,
+        4,
+        3,
+        2,
+        1
+      ],
+      "tag": "01024321",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p26_01024321.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p26_01024321.trim.lrat"
+      ],
+      "baseLines": 2440,
+      "baseBytes": 300827,
+      "optLines": 7039,
+      "optBytes": 773543,
+      "hybridLines": 2440,
+      "hybridBytes": 300827
+    },
+    {
+      "idx": 27,
+      "profile": [
+        0,
+        1,
+        0,
+        2,
+        4,
+        4,
+        1,
+        1
+      ],
+      "tag": "01024411",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p27_01024411.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p27_01024411.trim.lrat"
+      ],
+      "baseLines": 933,
+      "baseBytes": 100823,
+      "optLines": 5597,
+      "optBytes": 546507,
+      "hybridLines": 933,
+      "hybridBytes": 100823
+    },
+    {
+      "idx": 28,
+      "profile": [
+        0,
+        1,
+        0,
+        2,
+        5,
+        2,
+        2,
+        1
+      ],
+      "tag": "01025221",
+      "route": "base_w6",
+      "cnfPaths": [
+        "stage2Out/p28_01025221.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/base_p28_01025221.trim.lrat"
+      ],
+      "baseLines": 242,
+      "baseBytes": 34176,
+      "optLines": 10431,
+      "optBytes": 1116865,
+      "hybridLines": 242,
+      "hybridBytes": 34176
+    },
+    {
+      "idx": 29,
+      "profile": [
+        0,
+        1,
+        0,
+        3,
+        2,
+        3,
+        3,
+        1
+      ],
+      "tag": "01032331",
+      "route": "edgeLemma",
+      "cnfPaths": [],
+      "lratPaths": [],
+      "baseLines": 6366,
+      "baseBytes": 892352,
+      "optLines": null,
+      "optBytes": null,
+      "hybridLines": 0,
+      "hybridBytes": 0
+    },
+    {
+      "idx": 30,
+      "profile": [
+        0,
+        1,
+        0,
+        3,
+        2,
+        4,
+        2,
+        1
+      ],
+      "tag": "01032421",
+      "route": "edgeLemma",
+      "cnfPaths": [],
+      "lratPaths": [],
+      "baseLines": 6000,
+      "baseBytes": 807653,
+      "optLines": null,
+      "optBytes": null,
+      "hybridLines": 0,
+      "hybridBytes": 0
+    },
+    {
+      "idx": 31,
+      "profile": [
+        0,
+        1,
+        0,
+        3,
+        2,
+        5,
+        1,
+        1
+      ],
+      "tag": "01032511",
+      "route": "edgeLemma",
+      "cnfPaths": [],
+      "lratPaths": [],
+      "baseLines": 886,
+      "baseBytes": 75334,
+      "optLines": null,
+      "optBytes": null,
+      "hybridLines": 0,
+      "hybridBytes": 0
+    },
+    {
+      "idx": 32,
+      "profile": [
+        0,
+        1,
+        0,
+        3,
+        3,
+        2,
+        3,
+        1
+      ],
+      "tag": "01033231",
+      "route": "opt_w6",
+      "cnfPaths": [
+        "stage2Out/p32_01033231.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p32_01033231.trim.lrat"
+      ],
+      "baseLines": 1224,
+      "baseBytes": 165743,
+      "optLines": 1224,
+      "optBytes": 165743,
+      "hybridLines": 1224,
+      "hybridBytes": 165743
+    },
+    {
+      "idx": 33,
+      "profile": [
+        0,
+        1,
+        0,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "tag": "01033321",
+      "route": "opt_w6",
+      "cnfPaths": [
+        "stage2Out/p33_01033321.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p33_01033321.trim.lrat"
+      ],
+      "baseLines": 700,
+      "baseBytes": 95514,
+      "optLines": 700,
+      "optBytes": 95514,
+      "hybridLines": 700,
+      "hybridBytes": 95514
+    },
+    {
+      "idx": 34,
+      "profile": [
+        1,
+        0,
+        0,
+        3,
+        2,
+        3,
+        3,
+        1
+      ],
+      "tag": "10032331",
+      "route": "edgeLemma",
+      "cnfPaths": [],
+      "lratPaths": [],
+      "baseLines": 5637,
+      "baseBytes": 787953,
+      "optLines": null,
+      "optBytes": null,
+      "hybridLines": 0,
+      "hybridBytes": 0
+    },
+    {
+      "idx": 35,
+      "profile": [
+        1,
+        0,
+        0,
+        3,
+        2,
+        4,
+        2,
+        1
+      ],
+      "tag": "10032421",
+      "route": "edgeLemma",
+      "cnfPaths": [],
+      "lratPaths": [],
+      "baseLines": 4930,
+      "baseBytes": 750141,
+      "optLines": null,
+      "optBytes": null,
+      "hybridLines": 0,
+      "hybridBytes": 0
+    },
+    {
+      "idx": 36,
+      "profile": [
+        1,
+        0,
+        0,
+        3,
+        3,
+        2,
+        3,
+        1
+      ],
+      "tag": "10033231",
+      "route": "opt_w6",
+      "cnfPaths": [
+        "stage2Out/p36_10033231.cnf"
+      ],
+      "lratPaths": [
+        "stage3Out/opt_p36_10033231.trim.lrat"
+      ],
+      "baseLines": 1086,
+      "baseBytes": 157363,
+      "optLines": 1086,
+      "optBytes": 157363,
+      "hybridLines": 1086,
+      "hybridBytes": 157363
+    }
+  ]
+}
