@@ -77,6 +77,7 @@ The papers below share the default `DiscreteGeometry` build. Individual badges s
 | [149](preprints/eight-step-disks/paper.pdf) | A defect bound for three-forms in eight dimensions and a volume inequality for spatial paths | [Hexagon 2612.10977v1](https://hexagonmath.org/abs/2612.10977v1) · 29 December 2026 | Supporting lemmas · [shared build](https://pragyaangaur.dev/paperlane/lean/pragyaangaur/discrete-geometry.html) |
 | [150](preprints/axial-trace/paper.pdf) | An axial trace bound for three-forms near a simple form in eight dimensions | [Hexagon 2612.11691v1](https://hexagonmath.org/abs/2612.11691v1) · 30 December 2026 | Supporting lemmas · [shared build](https://pragyaangaur.dev/paperlane/lean/pragyaangaur/discrete-geometry.html) |
 | [151](preprints/virtual-block/paper.pdf) | Compressing three directions in a weighted determinant comparison for spatial paths | [Hexagon 2612.12910v1](https://hexagonmath.org/abs/2612.12910v1) · 31 December 2026 | Supporting lemmas · [shared build](https://pragyaangaur.dev/paperlane/lean/pragyaangaur/discrete-geometry.html) |
+| [152](preprints/trace-limit/paper.pdf) | A sharp limiting trace bound for three-forms in eight dimensions | [Hexagon 2701.00284v1](https://hexagonmath.org/abs/2701.00284v1) · 1 January 2027 | Supporting lemmas · [shared build](https://pragyaangaur.dev/paperlane/lean/pragyaangaur/discrete-geometry.html) |
 
 ## Palomar Registry
 
