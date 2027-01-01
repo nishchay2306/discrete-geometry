@@ -1,6 +1,6 @@
 # Discrete Geometry noncommercial software license
 
-Copyright 2026 Pragyaan Gaur and the respective contributors.
+Copyright 2026-2027 Pragyaan Gaur and the respective contributors.
 
 The copyright holders grant you permission, free of charge, to use, copy, modify and distribute this software and your changes solely for noncommercial purposes. Noncommercial means that the use is not primarily intended for or directed toward commercial advantage or monetary compensation.
 
