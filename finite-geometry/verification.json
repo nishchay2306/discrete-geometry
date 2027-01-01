@@ -482,8 +482,8 @@
         "FiniteGeometry.AsymmetricCover.lower9_from7",
         "FiniteGeometry.AsymmetricCover.lower9_conditional"
       ],
-      "evidence": "A+C; literal finite support cover, generic rank and puncturing inequalities, exact small minima through length six, unconditional profile lower bounds 13/20/33, exact witnesses 14/23/40, explicitly conditional stronger 22/35/36 bounds; independent exact profile and witness verification.",
-      "provenance": "Contribution 40, printed pp. 173–174. Independent formal verification of source-related bounds and independent witnesses. The 40-word witness matches the cited upper bound and improves the source sample of 41. No published-bound improvement claim; exact D7–D9 kernel lower bounds remain open."
+      "evidence": "A+C; literal finite support cover, generic rank and puncturing inequalities, exact small minima through length six, unconditional profile lower bounds 13/20/33, exact witnesses 14/23/40, explicitly conditional stronger 22/35/36 bounds; independent exact profile and witness verification. A follow-up now closes D(7,2)=14 and makes 22/35 unconditional.",
+      "provenance": "Contribution 40, printed pp. 173–174. Independent formal verification of source-related bounds and independent witnesses. The 40-word witness matches the cited upper bound and improves the source sample of 41. The separate length-seven follow-up verifies D(7,2)=14; exact D8–D9 and the conditional D8 lower 23 remain open."
     },
     {
       "id": "FG031",
@@ -627,5 +627,5 @@
       "provenance": "Independent resolution of Contribution 04 gaps: exact 7 and 6 beyond full parallel unions. New 39-point construction and independent lower-bound arguments; comprehensive literature priority and human review pending."
     }
   ],
-  "axiom_reports": 864
+  "axiom_reports": 871
 }

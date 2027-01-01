@@ -743,7 +743,7 @@
   },
   "F40": {
     "status": "O",
-    "reason": "Determine D(9,2) for downward radius two. Cooper et al., Table 1 gives 32–46 and FG030 gives 33–40. The stronger lower bound 36 assumes exact smaller values, including 14 and 23 at lengths seven and eight. Section 40 gives only floating-point confirmation of those inputs. Count length nine alone.",
+    "reason": "Determine D(8,2) and D(9,2) for downward radius two. The length-seven value is closed at D(7,2)=14. FG030 gives 33–40 and an exact 40-word upper witness at length nine; the follow-up gives 35–40 unconditionally and 36 conditionally on D(8,2)>=23. The exact length-eight and length-nine minima remain open.",
     "related_source": "https://people.math.sc.edu/cooper/codes.pdf#page=14",
     "group": "F40",
     "queries": [

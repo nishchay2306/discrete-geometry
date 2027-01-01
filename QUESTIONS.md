@@ -334,11 +334,11 @@ Supplement §39, p. 168 · [FG011](finite-geometry/manuscripts/cyclic-insertion-
 
 ### <a id="f40"></a>F40 · Binary asymmetric covering
 
-Close the binary asymmetric covering intervals at lengths 7, 8 and 9. The unconditional bounds are 13–14, 20–23 and 33–40. Keep the stronger conditional bounds separate.
+Close the binary asymmetric covering intervals at lengths 7, 8 and 9. The exact length-seven minimum is now 14; determine the exact values at lengths 8 and 9.
 
-**Evidence** — FG030: fully formalized general rank and puncture bounds, exact n=3–6, unconditional lower 13/20/33 and independent witnesses 14/23/40 at n=7–9; source conditional length-nine lower 36 verified with explicit hypotheses; exact n≥7 pending.
+**Evidence** — FG030: fully formalized general rank and puncture bounds, exact n=3–6, unconditional lower 13/20/33 and independent witnesses 14/23/40 at n=7–9. A follow-up closes D(7,2)=14, strengthens the unconditional bounds to 22–23 at n=8 and 35–40 at n=9, and proves D(8,2)≥23 implies D(9,2)≥36. Exact n=8 and n=9 remain open.
 
-Supplement §40, p. 173 · [FG030](finite-geometry/manuscripts/asymmetric-cover-profiles/paper.pdf)
+Supplement §40, p. 173 · [FG030](finite-geometry/manuscripts/asymmetric-cover-profiles/paper.pdf) · [Length-seven follow-up](finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/paper.pdf)
 
 ### <a id="f41"></a>F41 · Uniformity of covering arrays
 
