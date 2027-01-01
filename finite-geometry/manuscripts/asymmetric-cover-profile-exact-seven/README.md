@@ -45,23 +45,23 @@ All module paths below are relative to `lean/DiscreteGeometry/` unless noted oth
 | Edge-lemma elimination (8 profiles) | `no_cover_edge_lemma` | `FiniteGeometry/AsymmetricCoverEdge.lean` |
 | Private wrapper applying edge lemma inside `profile_cases_13` | `elim_edge` (private) | `FiniteGeometry/AsymmetricCoverExact.lean` |
 | Layout-pinning reductions (Lemma 2(1)-(3)) | `layout_0012`, `layout_0021`, `layout_0102` | `FiniteGeometry/AsymmetricCoverEdge.lean` |
-
 | 32 UNSAT certificate modules | `unsat_P*` (listed below) | `FiniteGeometry/AsymmetricCoverUnsat.lean` and `FiniteGeometry/AsymmetricCoverProofs/ProofP*.lean` |
 | FG030 inequalities, exact values $D(3,2)$ to $D(6,2)$, witness, and reductions | `upper7`, `lower8_from7`, `lower9_from7`, `lower9_conditional` | `FiniteGeometry/AsymmetricCover.lean` (FG030, unmodified) |
 | Axiom audit (871 declarations total) | `#print axioms` | `FiniteGeometryAxioms.lean` |
 
 ### Proof route breakdown (37 surviving profiles for $n=7$, $|C| \le 13$)
 
-| Lean route | `paper.tex` label | Profiles | Cert. modules | Lean lines | Declarations |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `edgeLemma` | *Edge* | 8 (`p07`-`p09`, `p29`-`p31`, `p34`, `p35`) | 0 | 0 | `no_cover_edge_lemma` |
-| `opt_L0L1` | *Pin-2* | 3 (`p00`-`p02`) | 6 (2 branches each) | 2,313 | `unsat_P00L0`, `unsat_P00L1`, `unsat_P01L0`, `unsat_P01L1`, `unsat_P02L0`, `unsat_P02L1` |
-| `opt_L0` | *Pin-1* | 6 (`p14`-`p16`, `p22`-`p24`) | 6 (1 branch each) | 2,169 | `unsat_P14L0`-`unsat_P16L0`, `unsat_P22L0`-`unsat_P24L0` |
-| `base_w6` | *Unp.* | 12 (`p03`-`p06`, `p17`-`p20`, `p25`-`p28`) | 12 (unpinned) | 23,652 | `unsat_P03Base`-`unsat_P06Base`, `unsat_P17Base`-`unsat_P20Base`, `unsat_P25Base`-`unsat_P28Base` |
-| `opt_w6` | *Unp.* | 8 (`p10`-`p13`, `p21`, `p32`, `p33`, `p36`) | 8 (unpinned) | 6,560 | `unsat_P10OptW6`-`unsat_P13OptW6`, `unsat_P21OptW6`, `unsat_P32OptW6`, `unsat_P33OptW6`, `unsat_P36OptW6` |
-| **Total** | | **37** | **32** | **34,694** | `profile_cases_13` |
+| Lean route | `paper.tex` label | Profiles | Cert. modules | Lean lines | Lean bytes | Declarations |
+| :--- | :--- | :--- | :--- | ---: | ---: | :--- |
+| `edgeLemma` | *Edge* | 8 (`p07`-`p09`, `p29`-`p31`, `p34`, `p35`) | 0 | 0 | 0 | `no_cover_edge_lemma` |
+| `opt_L0L1` | *Pin-2* | 3 (`p00`-`p02`) | 6 (2 branches each) | 6,444 | 2,630,822 | `unsat_P00L0`, `unsat_P00L1`, `unsat_P01L0`, `unsat_P01L1`, `unsat_P02L0`, `unsat_P02L1` |
+| `opt_L0` | *Pin-1* | 6 (`p14`-`p16`, `p22`-`p24`) | 6 (1 branch each) | 6,219 | 2,139,032 | `unsat_P14L0`-`unsat_P16L0`, `unsat_P22L0`-`unsat_P24L0` |
+| `base_w6` | *Unp.* | 12 (`p03`-`p06`, `p17`-`p20`, `p25`-`p28`) | 12 (unpinned) | 43,749 | 32,136,230 | `unsat_P03Base`-`unsat_P06Base`, `unsat_P17Base`-`unsat_P20Base`, `unsat_P25Base`-`unsat_P28Base` |
+| `opt_w6` | *Unp.* | 8 (`p10`-`p13`, `p21`, `p32`, `p33`, `p36`) | 8 (unpinned) | 17,747 | 9,993,180 | `unsat_P10OptW6`-`unsat_P13OptW6`, `unsat_P21OptW6`, `unsat_P32OptW6`, `unsat_P33OptW6`, `unsat_P36OptW6` |
+| **Total** | | **37** | **32** | **74,159** | **46,899,264** | `profile_cases_13` |
 
-Total certificate size: 34,694 Lean lines and 4,355,540 bytes, down from 250,035 baseline trimmed lines.
+* **Checked-in Lean modules (32 `ProofP*.lean` files):** 74,159 lines and 46,899,264 bytes. The pre-strip generator output is 74,191 lines and 46,900,304 bytes. Stripping the 32 trailing `#print axioms` lines after verification removes 32 lines and 1,040 bytes.
+* **Intermediate trimmed pure-RUP LRAT files (32 files):** 34,694 lines and 4,355,540 bytes, down from 250,035 lines and 38,845,251 bytes for all 37 baseline trimmed profiles. The largest single LRAT file is `base_p03_00124231.trim.lrat` (5,467 lines, 765,464 bytes).
 
 ## Certificate generation pipeline
 
@@ -69,13 +69,24 @@ Each residual profile is encoded in DIMACS CNF format. The first 128 variables r
 
 For reference, the baseline instance `p00_00123331.cnf` contains 651 variables (128 codeword variables and 523 auxiliary variables) and 1,176 clauses (128 covering clauses and 1,048 remaining constraint clauses). For the three *Pin-2* profiles, Lemma 2(1) splits each case into two subproblems by fixing three low-weight codewords. For the six *Pin-1* profiles, Lemma 2(2)-(3) fixes three low-weight codewords in a single subproblem. For the 20 *Unp.* profiles, two unpinned certificate runs (`base_w6` and `opt_w6`) were generated and the smaller trimmed proof certificate was kept for each profile.
 
-CaDiCaL emits LRAT unsatisfiability traces that `lratTool.cpp` trims and translates into standalone Lean 4 modules under `FiniteGeometry/AsymmetricCoverProofs/`. No external solver or LRAT checker is trusted by the final theorem, and `native_decide` is not used. In the inspected module `ProofP10OptW6.lean`, variables sit in a three-level 8-ary record (`Vars := T8 (T8 P8)`, giving $8^3 = 512$ `Prop` slots), clauses are grouped in blocks of eight (`G1_0`, `G1_1`, ...) in continuation-passing form, and options are set to `autoImplicit false`, `maxRecDepth 20000`, and `maxHeartbeats 0` so the Lean 4 kernel checks the proof terms directly.
+CaDiCaL emits LRAT unsatisfiability traces (`--lrat --no-binary`, default mode, `RAT=0/36`) that `lratTool.cpp` trims and `compilePropProofs.py` translates into standalone Lean 4 modules under `FiniteGeometry/AsymmetricCoverProofs/`. No external solver or LRAT checker is trusted by the final theorem, and `native_decide` is not used. In the inspected module `ProofP10OptW6.lean`, variables sit in a three-level 8-ary record (`Vars := T8 (T8 P8)`, giving $8^3 = 512$ `Prop` slots), clauses are grouped in blocks of eight (`G1_0`, `G1_1`, ...) in continuation-passing form, and options are set to `autoImplicit false`, `maxRecDepth 20000`, and `maxHeartbeats 0` so the Lean 4 kernel checks the proof terms directly.
 
-The offline generator scripts (`stage1Profiles.py`, `stage2Probe.py`, `runLoop.py`, `buildPhase2.py`, `buildSteps12.py`, `lratTool.cpp`) and CaDiCaL build tree (`cadicalBuild/`) currently reside outside this repository.
+The certificate-generation pipeline is vendored under `finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/scripts/`:
+
+* `stage1Profiles.py`: enumerates the 37 candidate weight profiles at $n=7$, $|C|=13$ (0 survivors at $|C|=12$)
+* `stage2Probe.py`: builds the baseline DIMACS CNF encodings and optionally solves them with CaDiCaL (`--cadical`, `--out-dir`)
+* `runLoop.py`: generates the pinned/optimized CNFs, runs CaDiCaL and `lratTool`, and writes trimmed pure-RUP LRAT files (`--lrat-tool`, `--cadical`, `--stage2-dir`, `--stage3-dir`)
+* `lratTool.cpp`: independent C++17 LRAT checker and trimmer (standard library only)
+* `compilePropProofs.py`: translates trimmed LRAT files into standalone Lean 4 proof modules and verifies them with Lean (`--work-dir`, `--out-dir`, `--hybrid-json`, `--lean-bin`, `--strip-axioms`)
+* `hybridSelection.json`: snapshot of the 32 selected LRAT routes and intermediate line/byte counts
+
+Certificate-generation toolchain: **CaDiCaL 3.1.1** (commit `601d873c26b9061c6f35a5a39d59a18ed175010e`), invoked with `--lrat --no-binary`. **Python 3.10+** (standard library only, uses `int.bit_count()`). **C++17** (`g++ -O3 -std=c++17 -o lratTool lratTool.cpp`). `compilePropProofs.py` uses Linux-specific `os.wait4` and `/proc/<pid>/status` for peak-RSS monitoring.
 
 ## Files modified / added in the repository
 
 * **Modified:**
+  * `README.md` (Community papers entry)
+  * `PAPERS.md` (Community papers entry)
   * `lean/DiscreteGeometry/FiniteGeometry.lean`
   * `lean/DiscreteGeometry/FiniteGeometryAxioms.lean`
   * `finite-geometry/verification.json` (`axiom_reports`: `864` -> `871`, adding the 7 public endpoints)
@@ -90,23 +101,40 @@ The offline generator scripts (`stage1Profiles.py`, `stage2Probe.py`, `runLoop.p
   * `finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/paper.pdf` (build output from `paper.tex`)
   * `finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/README.md`
   * `finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/CITATION.bib`
+  * `finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/scripts/` (`stage1Profiles.py`, `stage2Probe.py`, `runLoop.py`, `lratTool.cpp`, `compilePropProofs.py`, `hybridSelection.json`)
 
 FG030 (`lean/DiscreteGeometry/FiniteGeometry/AsymmetricCover.lean` and `finite-geometry/manuscripts/asymmetric-cover-profiles/`) is unmodified.
 
 ## Replay commands
 
-These commands verify the checked-in Lean proof modules, run the repository audits, and compile the manuscript PDF. They do not regenerate the 32 `ProofP*.lean` modules from scratch via CaDiCaL and `lratTool.cpp`.
-
-From the repository root:
+Verify the checked-in Lean proof modules and repository audits from the repository root:
 
 ```bash
 cd lean/DiscreteGeometry
 lake build FiniteGeometry
+lake env lean FiniteGeometryAxioms.lean > /tmp/axioms.log
 cd ../..
-python3 scripts/check_axioms.py
+python3 scripts/check_axioms.py lean/DiscreteGeometry/FiniteGeometryAxioms.lean /tmp/axioms.log
 python3 scripts/audit_finite_geometry.py
 bash scripts/check_finite_geometry.sh
 ```
+
+`bash scripts/check_finite_geometry.sh` runs `lake build FiniteGeometry`, the forbidden-token scan, `lake env lean FiniteGeometryAxioms.lean`, and `scripts/check_axioms.py` together.
+
+Regenerate the 32 `ProofP*.lean` certificate modules from scratch (requires Linux, system Python 3.10+ with no virtual environment or third-party packages, `g++`, CaDiCaL 3.1.1, and Lean 4.36.0):
+
+```bash
+WORK=/tmp/f40-replay
+SCRIPTS=finite-geometry/manuscripts/asymmetric-cover-profile-exact-seven/scripts
+mkdir -p "$WORK"
+g++ -O3 -std=c++17 -o "$WORK/lratTool" "$SCRIPTS/lratTool.cpp"
+python3 "$SCRIPTS/stage1Profiles.py"
+python3 "$SCRIPTS/stage2Probe.py" --cadical /path/to/cadical --out-dir "$WORK/stage2Out"
+python3 "$SCRIPTS/runLoop.py" --lrat-tool "$WORK/lratTool" --cadical /path/to/cadical --stage2-dir "$WORK/stage2Out" --stage3-dir "$WORK/stage3Out"
+python3 "$SCRIPTS/compilePropProofs.py" --work-dir "$WORK" --out-dir "$WORK/leanProofs" --hybrid-json "$SCRIPTS/hybridSelection.json" --strip-axioms
+```
+
+Pass `--lean-bin /path/to/lean` if `lean` is not on `PATH` or in `~/.elan/bin/lean`. Expected output: `stage1Profiles.py` reports 0 survivors at `M=12` and 37 at `M=13`. `runLoop.py` trims 37/37 baseline proofs (`250,035` lines) and 36/36 optimized proofs (`125,711` lines, `RAT=0/36`, 8 skipped via `edgeLemma`). `hybridSelection.json` records the 32-file hybrid subset (`34,694` lines, `4,355,540` bytes) consumed by `compilePropProofs.py`.
 
 Build the manuscript PDF from this directory:
 
