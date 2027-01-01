@@ -40,6 +40,7 @@ import FiniteGeometry.RankMetricSharp
 import FiniteGeometry.CubicBlocking
 import FiniteGeometry.AffineSpanning
 import FiniteGeometry.AsymmetricCover
+import FiniteGeometry.AsymmetricCoverExact
 import FiniteGeometry.RankMetricBoundary
 import FiniteGeometry.KendallCodes
 import FiniteGeometry.RegulusCompletion
