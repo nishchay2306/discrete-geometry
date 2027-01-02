@@ -30,7 +30,7 @@ python3 -B count_by_trees_parallel.py 5 9        # about a minute, gives 4547
 python3 -B count_by_trees_parallel.py 4 11 12    # a few minutes with 12 workers, gives 30542
 ```
 
-Expected: `0 mismatches` on every comparison, and the largest segment counts 1, 5 and 9.
+Expected: `0 mismatches` on every comparison, and the largest segment counts 1, 5 and 9. `test_formula.py`, `check_growth.py` and `check_segments.py` exit with status 1 if a check fails.
 
 `test_formula.py` compares with stored counts. Those for d = 3, n ≤ 12 and d = 4, n ≤ 10 come from [listing every polycube](../perfect-polycubes/independent-counts/) without using the criterion. The values for (d, n) = (3, 13), (4, 11) and d = 5 with n ≥ 7 come from `count_by_trees_parallel.py`, which assumes the criterion.
 
